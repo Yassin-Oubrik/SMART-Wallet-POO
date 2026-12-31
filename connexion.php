@@ -9,8 +9,6 @@ try {
 
     $connexion->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
-    echo "Connexion réussie !";
-
 } catch (PDOException $erreur) {
     die("Erreur de connexion : " . $erreur->getMessage());
 }

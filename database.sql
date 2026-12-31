@@ -6,6 +6,7 @@ CREATE TABLE categories (
     id INT AUTO_INCREMENT PRIMARY KEY,
     name VARCHAR(200) NOT NULL UNIQUE,
     description VARCHAR(200)
+    /*user_id*/
 );
 
 CREATE TABLE transactions (
@@ -15,6 +16,7 @@ CREATE TABLE transactions (
     type ENUM('income', 'expense') NOT NULL,
     transaction_date DATE NOT NULL,
     category_id INT NOT NULL,
+        /*user_id*/
     CONSTRAINT fk_transactions_category -- optionel si ne pas utliser constraint le champ prend un nom aleatoir
         FOREIGN KEY (category_id) REFERENCES categories(id) ON DELETE CASCADE ON UPDATE CASCADE -- cle etranger il prend les valeur avec un autre table reference difini ou il prend la valeur 
 );
